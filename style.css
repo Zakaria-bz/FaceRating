@@ -1,0 +1,362 @@
+:root {
+  --blue-dark: #0d1b2a;
+  --blue-neon: #00b4d8;
+  --purple-dark: #3a0ca3;
+  --gray-dark: #121212;
+  --text-light: #e0e0e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--gray-dark);
+  color: var(--text-light);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Splash */
+.splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--blue-dark), var(--purple-dark));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeOut 2.5s forwards;
+}
+.splash .logo {
+  font-size: 40px;
+  color: var(--blue-neon);
+}
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* صفحة تسجيل الدخول */
+.login-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--blue-dark), var(--purple-dark));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hidden {
+  display: none;
+}
+.login-box {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 320px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+.login-box h1 {
+  margin-bottom: 10px;
+  color: var(--blue-neon);
+}
+.login-box p {
+  margin-bottom: 20px;
+}
+.login-box button {
+  display: block;
+  margin: 10px auto;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  width: 100%;
+  transition: transform 0.3s;
+}
+.google-btn {
+  background: #db4437;
+}
+.facebook-btn {
+  background: #4267b2;
+}
+.login-box button:hover {
+  transform: scale(1.05);
+}
+
+/* شريط علوي */
+.topbar {
+  background: var(--blue-dark);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.topbar h2 {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  color: var(--blue-neon);
+}
+.menu-btn {
+  background: transparent;
+  color: var(--blue-neon);
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* الشريط الجانبي (nav) */
+.sidebar {
+  position: fixed;
+  top: 50px;
+  left: -250px;
+  width: 240px;
+  height: calc(100% - 50px);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 15px;
+  transition: left 0.4s ease;
+  z-index: 999;
+}
+.sidebar.active {
+  left: 0;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 20px;
+}
+.sidebar ul li {
+  margin: 15px 0;
+}
+.sidebar ul li a {
+  color: var(--text-light);
+  text-decoration: none;
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.3s;
+}
+.sidebar ul li a:hover {
+  background: var(--blue-neon);
+  color: black;
+  transform: translateX(5px);
+}
+
+/* المحتوى */
+.content {
+  flex: 1;
+  padding: 20px;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* الفورم */
+.creat-bost {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 20px;
+  width: 350px;
+  margin-bottom: 25px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+.creat-bost h3 {
+  color: var(--blue-neon);
+}
+.creat-bost input {
+  display: block;
+  margin: 10px auto;
+  width: 90%;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+}
+.btns {
+  margin-top: 15px;
+}
+.creat-bost button {
+  margin: 5px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+#button-save {
+  background: var(--blue-neon);
+  color: white;
+}
+#button-reset {
+  background: var(--purple-dark);
+  color: white;
+}
+.creat-bost button:hover {
+  transform: scale(1.1);
+}
+
+/* البوستات */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+}
+.post {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+  text-align: center;
+  animation: fade-in 0.6s ease;
+}
+.post img {
+  max-width: 100%;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  height: 220px;
+  object-fit: cover;
+}
+.show-info {
+  background: var(--blue-neon);
+  color: black;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.3s;
+}
+.show-info:hover {
+  transform: scale(1.05);
+}
+.post .info {
+  display: none;
+  margin-top: 10px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* زر تسجيل الدخول */
+.login-box button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin: 12px 0;
+  padding: 12px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+  width: 100%;
+  font-weight: bold;
+  transition: transform 0.3s;
+}
+.login-box button img {
+  width: 20px;
+  height: 20px;
+}
+.google-btn {
+  background: #fff;
+  color: #444;
+  border: 1px solid #ddd;
+}
+.facebook-btn {
+  background: #4267b2;
+  color: white;
+}
+.login-box button:hover {
+  transform: scale(1.05);
+}
+
+/* نافذة الحسابات */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1500;
+}
+.hidden {
+  display: none;
+}
+.modal-content {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 20px;
+  width: 350px;
+  text-align: center;
+  color: white;
+  animation: popIn 0.4s ease;
+}
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.accounts {
+  margin-top: 15px;
+  text-align: left;
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.account:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.account img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}

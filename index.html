@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FaceRating</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Splash Screen -->
+    <div id="splash" class="splash">
+      <h1 class="logo">💠 FaceRating</h1>
+    </div>
+
+    <div id="loginPage" class="login-page">
+      <div class="login-box animate-pop">
+        <h1 class="logo">💠 FaceRating</h1>
+        <p>سجل دخولك للمتابعة</p>
+
+        <!-- زر Google -->
+        <button id="googleBtn" class="google-btn">
+          <img
+            src="https://www.gstatic.com/images/branding/product/1x/gsa_64dp.png"
+            alt="G"
+          />
+          متابعة باستخدام Google
+        </button>
+
+        <!-- زر Facebook -->
+        <button id="facebookBtn" class="facebook-btn">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+            alt="F"
+          />
+          متابعة باستخدام Facebook
+        </button>
+      </div>
+    </div>
+
+    <!-- نافذة الحسابات -->
+    <div id="accountModal" class="modal hidden">
+      <div class="modal-content">
+        <h2>اختر حساب للدخول</h2>
+        <div class="accounts">
+          <!-- هنا تضاف الحسابات -->
+        </div>
+      </div>
+    </div>
+
+    <!-- الموقع بعد الدخول -->
+    <div id="app" class="hidden">
+      <!-- شريط علوي -->
+      <header class="topbar">
+        <button id="toggleSidebar" class="menu-btn">☰</button>
+        <h2>💠 FaceRating</h2>
+      </header>
+
+      <!-- الشريط الجانبي (nav) -->
+      <aside id="sidebar" class="sidebar">
+        <ul>
+          <li><a href="#">🏠 الرئيسية</a></li>
+          <li><a href="#">📸 الصور</a></li>
+          <li><a href="#">👥 القروبات</a></li>
+          <li><a href="#">🔔 الإشعارات</a></li>
+          <li><a href="#">⚙️ الإعدادات</a></li>
+        </ul>
+      </aside>
+
+      <!-- المحتوى -->
+      <main class="content">
+        <!-- الفورم -->
+        <div class="creat-bost animate-pop">
+          <h3>🖼️ أضف صورتك وبياناتك</h3>
+          <input id="inputImage" type="file" accept="image/*" />
+          <input
+            id="firstName"
+            type="text"
+            placeholder="Your first-name"
+            minlength="2"
+            maxlength="10"
+          />
+          <input id="lastName" type="text" placeholder="Your last-name" />
+          <input
+            id="age"
+            type="number"
+            placeholder="Your age"
+            min="0"
+            max="40"
+          />
+          <div class="btns">
+            <button type="submit" id="button-save">Save</button>
+            <button type="reset" id="button-reset">Reset</button>
+          </div>
+        </div>
+
+        <!-- مكان عرض النتائج -->
+        <div id="posts" class="posts"></div>
+      </main>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
